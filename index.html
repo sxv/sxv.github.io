@@ -36,7 +36,8 @@
     nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: 13px; }
     nav a { text-decoration: none; }
     nav a:hover { text-decoration: underline; }
-    .eyebrow, .date, .section-index, .meta { font-size: 11px; font-weight: 500; letter-spacing: .065em; text-transform: uppercase; color: var(--muted); }
+    .eyebrow, .section-index, .meta { font-size: 11px; font-weight: 500; letter-spacing: .065em; text-transform: uppercase; color: var(--muted); }
+    .date { font-size: 15px; font-weight: 600; letter-spacing: .015em; font-variant-numeric: tabular-nums; color: var(--accent); }
     .hero { padding-block: clamp(72px, 11vw, 150px) clamp(65px, 9vw, 110px); }
     .hero .eyebrow { margin: 0 0 25px; }
     h1 { font-family: var(--serif); font-size: clamp(56px, 10.5vw, 126px); line-height: 1.10; letter-spacing: .005em; font-weight: 400; margin: 0 0 38px; }
@@ -52,17 +53,18 @@
     p:last-child { margin-bottom: 0; }
     .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
     .project { min-width: 0; }
-    .project-visual { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; aspect-ratio: 1.75; padding: 24px; margin-bottom: 22px; overflow: hidden; background: var(--panel); }
+    .project-visual { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; padding: 19px 22px 16px; margin-bottom: 16px; background: var(--panel); }
     .project-visual.soundtap { background: #dce5d8; }
     .project-visual.shoptap { background: #e9e3d8; }
-    .project-visual .visual-name { font: 400 clamp(36px, 5.4vw, 60px)/1.15 var(--serif); letter-spacing: normal; }
-    .project-visual .meta { color: #4f584d; }
+    .project-visual h3 { font: 400 clamp(28px, 3.4vw, 38px)/1.15 var(--serif); letter-spacing: normal; margin: 0; }
+    .project-visual .date { white-space: nowrap; margin: 0; }
     /* Optional project image or iframe: replace the typography panel with your media.
        Example: <img class="project-image" src="soundtap.jpg" alt="Soundtap interface"> */
     .project-image { display: block; width: 100%; aspect-ratio: 1.75; object-fit: cover; margin-bottom: 22px; }
-    .video-frame { width: 100%; aspect-ratio: 16/9; border: 0; margin-bottom: 20px; display: block; }
-    .project h3 { font-family: var(--serif); font-size: 28px; font-weight: 400; margin-bottom: 7px; }
-    .project .date { display: block; margin-bottom: 14px; }
+    .video-frame { width: 100%; aspect-ratio: 16/9; border: 0; margin: 16px 0 0; display: block; }
+    .project .project-role { color: var(--muted); font-size: 13px; margin: 0 0 7px; }
+    .project .project-tagline { font: 400 25px/1.35 var(--serif); margin: 0 0 10px; }
+    .project .date { display: block; }
     .project p { max-width: 48ch; }
     .links { display: flex; flex-wrap: wrap; gap: 14px 20px; margin-top: 15px; font-size: 14px; }
     .todo { color: var(--muted); font-size: 13px; font-style: italic; border-left: 2px solid var(--rule); padding-left: 12px; }
@@ -73,14 +75,15 @@
     .role { display: block; color: var(--muted); font-size: 14px; margin-top: 5px; line-height: 1.45; }
     .entry .details { font-size: 15px; line-height: 1.6; }
     .entry .details .todo { margin-top: 8px; }
+    .entry .details .technologies { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .technologies .tech-label { color: var(--ink); font-weight: 500; margin-right: .4em; }
+    .entry .details .research-link { display: inline-block; color: var(--accent); font-size: 14px; }
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; }
     .about-grid h3 { margin-bottom: 12px; }
     .interests { font: clamp(26px, 3.7vw, 40px)/1.4 var(--serif); letter-spacing: normal; }
     .contact { padding-block: 55px 85px; }
     .contact-link { font-size: clamp(22px, 4.3vw, 48px); font-weight: 400; letter-spacing: normal; overflow-wrap: anywhere; line-height: 1.3; }
     footer { display: flex; justify-content: space-between; border-top: 1px solid var(--rule); padding-block: 22px 35px; color: var(--muted); font-size: 12px; gap: 20px; flex-wrap: wrap; }
-    .skip { position: absolute; left: 15px; top: -100px; background: var(--paper); padding: 10px; }
-    .skip:focus { top: 10px; }
     @media (max-width: 740px) {
       .wrap { width: calc(100% - 40px); }
       .masthead { gap: 12px; flex-direction: column; padding-block: 19px; }
@@ -92,14 +95,18 @@
       .entry { grid-template-columns: 1fr; gap: 8px; padding-block: 20px; }
       .entry .date { padding-top: 0; }
       .entry .details { margin-top: 4px; }
-      .project-visual { min-height: 160px; }
+      .project-visual { padding: 16px 18px 14px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     @media print {
       :root { --paper: #fff; --ink: #000; --muted: #444; }
       body { font-size: 10pt; }
       .wrap { width: 100%; }
-      nav, .skip, .project-visual, .project-image, .video-frame, .todo { display: none; }
+      nav, .project-image, .video-frame, .todo { display: none; }
+      .project-visual { background: transparent !important; padding: 0; margin-bottom: 6px; }
+      .project-visual h3 { font-size: 18pt; }
+      .date { font-size: 10pt; }
+      .entry .details .technologies { font-size: 9pt; }
       .masthead, footer { padding-block: 8px; }
       .hero { padding-block: 25px; }
       h1 { font-size: 48pt; margin-bottom: 15px; }
@@ -113,7 +120,6 @@
   </style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="masthead" id="top">
       <a class="wordmark" href="#top">SV.</a>
@@ -129,54 +135,49 @@
         <p class="eyebrow">Software engineer / Founder / France</p>
         <h1>Sujay<br>Vennam<span style="color:var(--accent)">.</span></h1>
         <div class="hero-bottom">
-          <p class="intro">I’m interested in the space between technology, design and useful products.</p>
-          <p class="hero-aside">A background in software engineering, research environments, entrepreneurship and marketing. I enjoy understanding how things work, exploring ideas and building things that people can use.<br><a href="mailto:sujay.vennam@gmail.com">Get in touch &#8599;</a></p>
+          <p class="intro">I like building beautiful things that spark joy and utility.</p>
+          <p class="hero-aside">My background spans software engineering, scientific research, entrepreneurship and marketing. I’m interested in how technology and design can make everyday life better.<br><a href="mailto:sujay.vennam@gmail.com">Get in touch &#8599;</a></p>
         </div>
       </div>
       <section id="work" aria-labelledby="work-heading">
         <div class="section-heading"><span class="section-index">01 /</span><h2 id="work-heading">Selected work</h2></div>
         <div class="projects">
           <article class="project">
-            <!-- Replace this designed title panel with a Shoptap image if desired. -->
-            <div class="project-visual shoptap" aria-hidden="true"><span class="meta">Independent venture / 2025–2026</span><span class="visual-name">Shoptap.</span></div>
-            <h3>Shoptap</h3>
-            <span class="date">Founder · 2025–2026</span>
-            <!-- TODO: Replace the following note with a 2–3 sentence project description:
-                 the problem, who it was for, what you built, what you learned, and any verified results. -->
-            <p class="todo">Project overview, screenshots and product link to be added.</p>
-            <!-- <div class="links"><a href="YOUR_SHOPTAP_URL">Visit the project &#8599;</a></div> -->
+            <div class="project-visual shoptap"><h3>Shoptap.</h3><span class="date">2025–2026</span></div>
+            <p class="project-role">Founder</p>
+            <p class="project-tagline">A platform for thoughtful consumers.</p>
+            <div class="links">
+              <a href="https://shoptap.com/" target="_blank" rel="noopener noreferrer">Visit Shoptap &#8599;</a>
+              <a href="https://sujayvennam.substack.com/p/fewer-better-things" target="_blank" rel="noopener noreferrer">Read: Fewer, better things &#8599;</a>
+            </div>
+            <!-- TODO: Add a short product explanation and an optional screenshot.
+            <img class="project-image" src="assets/shoptap.jpg" alt="Shoptap interface">
+            -->
           </article>
           <article class="project">
-            <!-- Replace this title panel with a Soundtap screenshot or an embedded video.
-                 For a YouTube embed use the /embed/VIDEO_ID URL, not a watch URL:
-                 <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Soundtap project video" loading="lazy" allowfullscreen></iframe> -->
-            <div class="project-visual soundtap" aria-hidden="true"><span class="meta">Independent project / 2011–2012</span><span class="visual-name">Soundtap.</span></div>
-            <h3>Soundtap</h3>
-            <span class="date">Founder &amp; developer · 2011–2012</span>
+            <div class="project-visual soundtap"><h3>Soundtap.</h3><span class="date">2011–2012</span></div>
+            <p class="project-role">Founder &amp; developer</p>
+            <p class="project-tagline">A human-powered radio app.</p>
             <p>An independent, not-for-profit music community that grew to more than 10,000 registered members.</p>
-            <p>I founded and developed the platform, bringing together my interests in music, technology and community.</p>
-            <!-- TODO: Uncomment the following block and replace the URLs and article titles.
             <div class="links">
-              <a href="YOUR_VIDEO_URL" target="_blank" rel="noopener noreferrer">Watch the video &#8599;</a>
-              <a href="YOUR_ARTICLE_1_URL" target="_blank" rel="noopener noreferrer">Publication / article title &#8599;</a>
-              <a href="YOUR_ARTICLE_2_URL" target="_blank" rel="noopener noreferrer">Publication / article title &#8599;</a>
+              <a href="https://vimeo.com/42760888" target="_blank" rel="noopener noreferrer">Watch on Vimeo &#8599;</a>
+              <!-- TODO: Add press article links here. -->
             </div>
-            -->
-            <p class="todo">Video and press coverage to be added.</p>
+            <iframe class="video-frame" src="https://player.vimeo.com/video/42760888?dnt=1" title="Soundtap project video" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
           </article>
         </div>
       </section>
       <section id="experience" aria-labelledby="experience-heading">
         <div class="section-heading"><span class="section-index">02 /</span><h2 id="experience-heading">Experience</h2></div>
         <div class="timeline">
-          <article class="entry"><div class="date">2025–2026</div><div><h3>Shoptap</h3><span class="role">Founder</span></div><div class="details"><p>Founded Shoptap.</p><!-- TODO: Add responsibilities, product, technical contribution and outcomes. --></div></article>
-          <article class="entry"><div class="date">2015–2025</div><div><h3>Stanford University</h3><span class="role">Software Engineer<br>Department of Pathology, School of Medicine</span></div><div class="details"><p>Ten years of software engineering in an academic medical research environment.</p><p class="todo">Add key systems, research projects, technologies and outcomes that can be shared publicly.</p><!-- TODO: Add 2–3 concrete accomplishments, not generic responsibility claims. --></div></article>
-          <article class="entry"><div class="date">2013–2014</div><div><h3>Keychain Logistics</h3><span class="role">Lead Developer · San Francisco, CA</span></div><div class="details">Architected the database and API; developed web dashboards and user interfaces.</div></article>
-          <article class="entry"><div class="date">2012</div><div><h3>Relevvant Inc</h3><span class="role">Full Stack Engineer · San Francisco, CA</span></div><div class="details">Built backend web and data APIs alongside client-facing web interfaces.</div></article>
-          <article class="entry"><div class="date">2011–2012</div><div><h3>Soundtap.com</h3><span class="role">Founder &amp; Developer · Palo Alto, CA</span></div><div class="details">Created a not-for-profit music community of more than 10,000 registered members.</div></article>
+          <article class="entry"><div class="date">2025–2026</div><div><h3>Shoptap</h3><span class="role">Founder</span></div><div class="details"><p>Founded and developed Shoptap, a platform for thoughtful consumers.</p><p class="technologies"><span class="tech-label">Technologies</span> Django, PostgreSQL, Docker, JavaScript/TypeScript, Nginx, Celery, PostHog, Postmark</p><!-- TODO: Add product capabilities and measurable outcomes. --></div></article>
+          <article class="entry"><div class="date">2015–2025</div><div><h3>Stanford University</h3><span class="role">Software Engineer<br>Department of Pathology, School of Medicine</span></div><div class="details"><p>Developed bioinformatics pipelines that turned raw genomic sequencing data into actionable interfaces and reports for clinicians and researchers.</p><p>Produced sophisticated charts and statistical reports used directly in scientific publications. Co-authored more than 15 publications over ten years, including in <em>Cell</em> and <em>Nature Communications</em>.</p><p><a class="research-link" href="https://scholar.google.com/citations?user=8A1lbiIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Publications on Google Scholar &#8599;</a></p><p class="technologies"><span class="tech-label">Technologies</span> Python, Unix/Linux, R/RStudio, cluster computing, GATK</p></div></article>
+          <article class="entry"><div class="date">2013–2014</div><div><h3>Keychain Logistics</h3><span class="role">Lead Developer · San Francisco, CA</span></div><div class="details"><p>Architected the database and API; developed web dashboards and user interfaces.</p><p class="technologies"><span class="tech-label">Technologies</span> Node.js, Python, CartoDB, D3.js</p></div></article>
+          <article class="entry"><div class="date">2012</div><div><h3>Relevvant Inc</h3><span class="role">Full Stack Engineer · San Francisco, CA</span></div><div class="details"><p>Built backend web and data APIs alongside client-facing web interfaces.</p><p class="technologies"><span class="tech-label">Technologies</span> PHP, Python, Highcharts</p></div></article>
+          <article class="entry"><div class="date">2011–2012</div><div><h3>Soundtap.com</h3><span class="role">Founder &amp; Developer · Palo Alto, CA</span></div><div class="details"><p>Created a human-powered radio app and not-for-profit music community of more than 10,000 registered members.</p><p class="technologies"><span class="tech-label">Technologies</span> Django, PostgreSQL, jQuery, Cloudflare</p></div></article>
           <article class="entry"><div class="date">From 2011</div><div><h3>Independent consulting</h3><span class="role">Software &amp; Data Consultant</span></div><div class="details">Web consulting, data analytics, data visualisation and process automation.<!-- TODO: Confirm end date; original CV was current in January 2015. --></div></article>
           <article class="entry"><div class="date">2010</div><div><h3>iSport.com</h3><span class="role">Project Manager · Newark, CA</span></div><div class="details">Defined project goals and assembled and oriented a team of ten new hires.</div></article>
-          <article class="entry"><div class="date">2008–2010</div><div><h3>SwimOutlet.com</h3><span class="role">Senior Marketing Manager · Newark, CA</span></div><div class="details">Expanded and improved the performance of online advertising spend of over $100,000 per month. Developed a sales forecasting model using Google Analytics.</div></article>
+          <article class="entry"><div class="date">2008–2010</div><div><h3>SwimOutlet.com</h3><span class="role">Senior Marketing Manager · Newark, CA</span></div><div class="details"><p>Expanded and improved the performance of online advertising spend of over $100,000 per month. Developed a sales forecasting model using Google Analytics.</p><p class="technologies"><span class="tech-label">Tools & disciplines</span> SEO, SEM, Google Analytics</p></div></article>
         </div>
       </section>
       <section id="about" aria-labelledby="about-heading">
