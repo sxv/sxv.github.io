@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sujay Vennam — software engineer, founder and product-minded technologist based in France.">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Sujay Vennam — Software, products & independent projects</title>
+  <!-- Newsreader and DM Sans, served by Google Fonts. System fallbacks remain available. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+  <style>
+    /* Edit these variables to change the entire visual identity. */
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f0;
+      --ink: #22231f;
+      --muted: #65675e;
+      --rule: #d3d4ca;
+      --accent: #375d49;
+      --panel: #eaece3;
+      --sans: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --width: 1080px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.75 var(--sans); font-kerning: normal; font-optical-sizing: auto; letter-spacing: normal; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .24em; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    .wrap { width: min(var(--width), calc(100% - 96px)); margin-inline: auto; }
+    .masthead { display: flex; justify-content: space-between; align-items: baseline; padding-block: 28px; border-bottom: 1px solid var(--rule); gap: 20px; }
+    .wordmark { font-weight: 700; font-size: 15px; letter-spacing: .01em; text-decoration: none; }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: 13px; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .eyebrow, .date, .section-index, .meta { font-size: 11px; font-weight: 500; letter-spacing: .065em; text-transform: uppercase; color: var(--muted); }
+    .hero { padding-block: clamp(72px, 11vw, 150px) clamp(65px, 9vw, 110px); }
+    .hero .eyebrow { margin: 0 0 25px; }
+    h1 { font-family: var(--serif); font-size: clamp(56px, 10.5vw, 126px); line-height: 1.10; letter-spacing: .005em; font-weight: 400; margin: 0 0 38px; }
+    .hero-bottom { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: end; }
+    .intro { font: clamp(25px, 3.2vw, 37px)/1.42 var(--serif); letter-spacing: normal; max-width: 650px; margin: 0; }
+    .hero-aside { max-width: 360px; color: var(--muted); margin: 0; justify-self: end; font-size: 15px; }
+    .hero-aside a { display: inline-block; color: var(--accent); margin-top: 16px; }
+    section { border-top: 1px solid var(--rule); padding-block: 42px 70px; scroll-margin-top: 22px; }
+    .section-heading { display: flex; align-items: baseline; gap: 18px; margin-bottom: 34px; }
+    h2 { font-family: var(--serif); font-size: 34px; letter-spacing: normal; font-weight: 400; margin: 0; line-height: 1.25; }
+    h3 { font-weight: 500; font-size: 23px; letter-spacing: normal; margin: 0; line-height: 1.35; }
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
+    .project { min-width: 0; }
+    .project-visual { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; aspect-ratio: 1.75; padding: 24px; margin-bottom: 22px; overflow: hidden; background: var(--panel); }
+    .project-visual.soundtap { background: #dce5d8; }
+    .project-visual.shoptap { background: #e9e3d8; }
+    .project-visual .visual-name { font: 400 clamp(36px, 5.4vw, 60px)/1.15 var(--serif); letter-spacing: normal; }
+    .project-visual .meta { color: #4f584d; }
+    /* Optional project image or iframe: replace the typography panel with your media.
+       Example: <img class="project-image" src="soundtap.jpg" alt="Soundtap interface"> */
+    .project-image { display: block; width: 100%; aspect-ratio: 1.75; object-fit: cover; margin-bottom: 22px; }
+    .video-frame { width: 100%; aspect-ratio: 16/9; border: 0; margin-bottom: 20px; display: block; }
+    .project h3 { font-family: var(--serif); font-size: 28px; font-weight: 400; margin-bottom: 7px; }
+    .project .date { display: block; margin-bottom: 14px; }
+    .project p { max-width: 48ch; }
+    .links { display: flex; flex-wrap: wrap; gap: 14px 20px; margin-top: 15px; font-size: 14px; }
+    .todo { color: var(--muted); font-size: 13px; font-style: italic; border-left: 2px solid var(--rule); padding-left: 12px; }
+    .timeline { border-top: 1px solid var(--rule); }
+    .entry { display: grid; grid-template-columns: 142px minmax(160px, .75fr) minmax(0, 1.25fr); gap: 26px; padding: 23px 0; border-bottom: 1px solid var(--rule); }
+    .entry .date { padding-top: 4px; }
+    .entry h3 { font-size: 19px; line-height: 1.35; }
+    .role { display: block; color: var(--muted); font-size: 14px; margin-top: 5px; line-height: 1.45; }
+    .entry .details { font-size: 15px; line-height: 1.6; }
+    .entry .details .todo { margin-top: 8px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; }
+    .about-grid h3 { margin-bottom: 12px; }
+    .interests { font: clamp(26px, 3.7vw, 40px)/1.4 var(--serif); letter-spacing: normal; }
+    .contact { padding-block: 55px 85px; }
+    .contact-link { font-size: clamp(22px, 4.3vw, 48px); font-weight: 400; letter-spacing: normal; overflow-wrap: anywhere; line-height: 1.3; }
+    footer { display: flex; justify-content: space-between; border-top: 1px solid var(--rule); padding-block: 22px 35px; color: var(--muted); font-size: 12px; gap: 20px; flex-wrap: wrap; }
+    .skip { position: absolute; left: 15px; top: -100px; background: var(--paper); padding: 10px; }
+    .skip:focus { top: 10px; }
+    @media (max-width: 740px) {
+      .wrap { width: calc(100% - 40px); }
+      .masthead { gap: 12px; flex-direction: column; padding-block: 19px; }
+      nav { gap: 18px; }
+      .hero-bottom, .projects, .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-aside { justify-self: start; }
+      .hero { padding-block: 66px 56px; }
+      section { padding-block: 32px 48px; }
+      .entry { grid-template-columns: 1fr; gap: 8px; padding-block: 20px; }
+      .entry .date { padding-top: 0; }
+      .entry .details { margin-top: 4px; }
+      .project-visual { min-height: 160px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      :root { --paper: #fff; --ink: #000; --muted: #444; }
+      body { font-size: 10pt; }
+      .wrap { width: 100%; }
+      nav, .skip, .project-visual, .project-image, .video-frame, .todo { display: none; }
+      .masthead, footer { padding-block: 8px; }
+      .hero { padding-block: 25px; }
+      h1 { font-size: 48pt; margin-bottom: 15px; }
+      .intro { font-size: 19pt; }
+      section { padding-block: 18px; }
+      .section-heading { margin-bottom: 14px; }
+      .entry { grid-template-columns: 100px 1fr 1.4fr; gap: 12px; padding-block: 11px; break-inside: avoid; }
+      .project, .about-grid > div { break-inside: avoid; }
+      .contact-link { font-size: 22pt; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="masthead" id="top">
+      <a class="wordmark" href="#top">SV.</a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Selected work</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="hero">
+        <p class="eyebrow">Software engineer / Founder / France</p>
+        <h1>Sujay<br>Vennam<span style="color:var(--accent)">.</span></h1>
+        <div class="hero-bottom">
+          <p class="intro">I’m interested in the space between technology, design and useful products.</p>
+          <p class="hero-aside">A background in software engineering, research environments, entrepreneurship and marketing. I enjoy understanding how things work, exploring ideas and building things that people can use.<br><a href="mailto:sujay.vennam@gmail.com">Get in touch &#8599;</a></p>
+        </div>
+      </div>
+      <section id="work" aria-labelledby="work-heading">
+        <div class="section-heading"><span class="section-index">01 /</span><h2 id="work-heading">Selected work</h2></div>
+        <div class="projects">
+          <article class="project">
+            <!-- Replace this designed title panel with a Shoptap image if desired. -->
+            <div class="project-visual shoptap" aria-hidden="true"><span class="meta">Independent venture / 2025–2026</span><span class="visual-name">Shoptap.</span></div>
+            <h3>Shoptap</h3>
+            <span class="date">Founder · 2025–2026</span>
+            <!-- TODO: Replace the following note with a 2–3 sentence project description:
+                 the problem, who it was for, what you built, what you learned, and any verified results. -->
+            <p class="todo">Project overview, screenshots and product link to be added.</p>
+            <!-- <div class="links"><a href="YOUR_SHOPTAP_URL">Visit the project &#8599;</a></div> -->
+          </article>
+          <article class="project">
+            <!-- Replace this title panel with a Soundtap screenshot or an embedded video.
+                 For a YouTube embed use the /embed/VIDEO_ID URL, not a watch URL:
+                 <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Soundtap project video" loading="lazy" allowfullscreen></iframe> -->
+            <div class="project-visual soundtap" aria-hidden="true"><span class="meta">Independent project / 2011–2012</span><span class="visual-name">Soundtap.</span></div>
+            <h3>Soundtap</h3>
+            <span class="date">Founder &amp; developer · 2011–2012</span>
+            <p>An independent, not-for-profit music community that grew to more than 10,000 registered members.</p>
+            <p>I founded and developed the platform, bringing together my interests in music, technology and community.</p>
+            <!-- TODO: Uncomment the following block and replace the URLs and article titles.
+            <div class="links">
+              <a href="YOUR_VIDEO_URL" target="_blank" rel="noopener noreferrer">Watch the video &#8599;</a>
+              <a href="YOUR_ARTICLE_1_URL" target="_blank" rel="noopener noreferrer">Publication / article title &#8599;</a>
+              <a href="YOUR_ARTICLE_2_URL" target="_blank" rel="noopener noreferrer">Publication / article title &#8599;</a>
+            </div>
+            -->
+            <p class="todo">Video and press coverage to be added.</p>
+          </article>
+        </div>
+      </section>
+      <section id="experience" aria-labelledby="experience-heading">
+        <div class="section-heading"><span class="section-index">02 /</span><h2 id="experience-heading">Experience</h2></div>
+        <div class="timeline">
+          <article class="entry"><div class="date">2025–2026</div><div><h3>Shoptap</h3><span class="role">Founder</span></div><div class="details"><p>Founded Shoptap.</p><!-- TODO: Add responsibilities, product, technical contribution and outcomes. --></div></article>
+          <article class="entry"><div class="date">2015–2025</div><div><h3>Stanford University</h3><span class="role">Software Engineer<br>Department of Pathology, School of Medicine</span></div><div class="details"><p>Ten years of software engineering in an academic medical research environment.</p><p class="todo">Add key systems, research projects, technologies and outcomes that can be shared publicly.</p><!-- TODO: Add 2–3 concrete accomplishments, not generic responsibility claims. --></div></article>
+          <article class="entry"><div class="date">2013–2014</div><div><h3>Keychain Logistics</h3><span class="role">Lead Developer · San Francisco, CA</span></div><div class="details">Architected the database and API; developed web dashboards and user interfaces.</div></article>
+          <article class="entry"><div class="date">2012</div><div><h3>Relevvant Inc</h3><span class="role">Full Stack Engineer · San Francisco, CA</span></div><div class="details">Built backend web and data APIs alongside client-facing web interfaces.</div></article>
+          <article class="entry"><div class="date">2011–2012</div><div><h3>Soundtap.com</h3><span class="role">Founder &amp; Developer · Palo Alto, CA</span></div><div class="details">Created a not-for-profit music community of more than 10,000 registered members.</div></article>
+          <article class="entry"><div class="date">From 2011</div><div><h3>Independent consulting</h3><span class="role">Software &amp; Data Consultant</span></div><div class="details">Web consulting, data analytics, data visualisation and process automation.<!-- TODO: Confirm end date; original CV was current in January 2015. --></div></article>
+          <article class="entry"><div class="date">2010</div><div><h3>iSport.com</h3><span class="role">Project Manager · Newark, CA</span></div><div class="details">Defined project goals and assembled and oriented a team of ten new hires.</div></article>
+          <article class="entry"><div class="date">2008–2010</div><div><h3>SwimOutlet.com</h3><span class="role">Senior Marketing Manager · Newark, CA</span></div><div class="details">Expanded and improved the performance of online advertising spend of over $100,000 per month. Developed a sales forecasting model using Google Analytics.</div></article>
+        </div>
+      </section>
+      <section id="about" aria-labelledby="about-heading">
+        <div class="section-heading"><span class="section-index">03 /</span><h2 id="about-heading">A little more about me</h2></div>
+        <div class="about-grid">
+          <div>
+            <h3>Education</h3>
+            <p><strong>University of Pennsylvania</strong><br>B.S. in Economics, Information Management<br><span class="role">2002–2007 · Philadelphia, PA</span></p>
+            <p>Parliamentary Debate Team</p>
+            <p style="margin-top:22px"><strong>Randolph School</strong><br>High school diploma<br><span class="role">1999–2002 · Huntsville, AL</span></p>
+            <p>Varsity tennis captain (four years)</p>
+          </div>
+          <div>
+            <h3>Outside work</h3>
+            <p class="interests">Tennis, chess, DIY, the outdoors and time with family.</p>
+            <p style="margin-top:20px;color:var(--muted)">Curious about science, music, education, information discovery and the design of everyday things.</p>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="contact" aria-labelledby="contact-heading">
+        <div class="section-heading"><span class="section-index">04 /</span><h2 id="contact-heading">Say hello</h2></div>
+        <p style="color:var(--muted);margin-bottom:20px">Based in France. Interested in technically grounded product work and useful things worth building.</p>
+        <a class="contact-link" href="mailto:sujay.vennam@gmail.com">sujay.vennam@gmail.com <span aria-hidden="true">&#8599;</span></a>
+        <!-- Optional: <div class="links"><a href="YOUR_GITHUB_URL">GitHub</a><a href="YOUR_LINKEDIN_URL">LinkedIn</a><a href="cv.pdf">CV (PDF)</a></div> -->
+      </section>
+    </main>
+    <footer><span>© 2026 Sujay Vennam</span><a href="#top">Back to top ↑</a></footer>
+  </div>
+</body>
+</html>
