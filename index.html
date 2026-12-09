@@ -51,21 +51,9 @@
     h3 { font-weight: 500; font-size: 23px; letter-spacing: normal; margin: 0; line-height: 1.35; }
     p { margin: 0 0 12px; }
     p:last-child { margin-bottom: 0; }
-    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
-    .project { min-width: 0; }
-    .project-visual { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; padding: 19px 22px 16px; margin-bottom: 16px; background: var(--panel); }
-    .project-visual.soundtap { background: #dce5d8; }
-    .project-visual.shoptap { background: #e9e3d8; }
-    .project-visual h3 { font: 400 clamp(28px, 3.4vw, 38px)/1.15 var(--serif); letter-spacing: normal; margin: 0; }
-    .project-visual .date { white-space: nowrap; margin: 0; }
-    /* Optional project image or iframe: replace the typography panel with your media.
-       Example: <img class="project-image" src="soundtap.jpg" alt="Soundtap interface"> */
+    /* Optional portfolio images inside experience entries. */
     .project-image { display: block; width: 100%; aspect-ratio: 1.75; object-fit: cover; margin-bottom: 22px; }
     .video-frame { width: 100%; aspect-ratio: 16/9; border: 0; margin: 16px 0 0; display: block; }
-    .project .project-role { color: var(--muted); font-size: 13px; margin: 0 0 7px; }
-    .project .project-tagline { font: 400 25px/1.35 var(--serif); margin: 0 0 10px; }
-    .project .date { display: block; }
-    .project p { max-width: 48ch; }
     .links { display: flex; flex-wrap: wrap; gap: 14px 20px; margin-top: 15px; font-size: 14px; }
     .todo { color: var(--muted); font-size: 13px; font-style: italic; border-left: 2px solid var(--rule); padding-left: 12px; }
     .timeline { border-top: 1px solid var(--rule); }
@@ -77,6 +65,7 @@
     .entry .details .todo { margin-top: 8px; }
     .entry .details .technologies { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.6; }
     .technologies .tech-label { color: var(--ink); font-weight: 500; margin-right: .4em; }
+    .entry .details .links a { color: var(--accent); }
     .entry .details .research-link { display: inline-block; color: var(--accent); font-size: 14px; }
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; }
     .about-grid h3 { margin-bottom: 12px; }
@@ -88,14 +77,13 @@
       .wrap { width: calc(100% - 40px); }
       .masthead { gap: 12px; flex-direction: column; padding-block: 19px; }
       nav { gap: 18px; }
-      .hero-bottom, .projects, .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-bottom, .about-grid { grid-template-columns: 1fr; gap: 28px; }
       .hero-aside { justify-self: start; }
       .hero { padding-block: 66px 56px; }
       section { padding-block: 32px 48px; }
       .entry { grid-template-columns: 1fr; gap: 8px; padding-block: 20px; }
       .entry .date { padding-top: 0; }
       .entry .details { margin-top: 4px; }
-      .project-visual { padding: 16px 18px 14px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     @media print {
@@ -103,8 +91,6 @@
       body { font-size: 10pt; }
       .wrap { width: 100%; }
       nav, .project-image, .video-frame, .todo { display: none; }
-      .project-visual { background: transparent !important; padding: 0; margin-bottom: 6px; }
-      .project-visual h3 { font-size: 18pt; }
       .date { font-size: 10pt; }
       .entry .details .technologies { font-size: 9pt; }
       .masthead, footer { padding-block: 8px; }
@@ -114,7 +100,7 @@
       section { padding-block: 18px; }
       .section-heading { margin-bottom: 14px; }
       .entry { grid-template-columns: 100px 1fr 1.4fr; gap: 12px; padding-block: 11px; break-inside: avoid; }
-      .project, .about-grid > div { break-inside: avoid; }
+      .about-grid > div { break-inside: avoid; }
       .contact-link { font-size: 22pt; }
     }
   </style>
@@ -124,7 +110,6 @@
     <header class="masthead" id="top">
       <a class="wordmark" href="#top">SV.</a>
       <nav aria-label="Main navigation">
-        <a href="#work">Selected work</a>
         <a href="#experience">Experience</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
@@ -135,71 +120,68 @@
         <p class="eyebrow">Software engineer / Founder / France</p>
         <h1>Sujay<br>Vennam<span style="color:var(--accent)">.</span></h1>
         <div class="hero-bottom">
-          <p class="intro">Let's build rad shit together.</p>
+          <p class="intro">Let’s build rad shit together.</p>
           <p class="hero-aside">My background spans software engineering, scientific research, entrepreneurship and marketing. I’m interested in how technology and design can make everyday life better.<br><a href="mailto:sujay.vennam@gmail.com">Get in touch &#8599;</a></p>
         </div>
       </div>
-      <section id="work" aria-labelledby="work-heading">
-        <div class="section-heading"><span class="section-index">01 /</span><h2 id="work-heading">Selected work</h2></div>
-        <div class="projects">
-          <article class="project">
-            <div class="project-visual shoptap"><h3>Shoptap.</h3><span class="date">2025–2026</span></div>
-            <p class="project-role">Founder</p>
-            <p class="project-tagline">A platform for thoughtful consumers.</p>
-            <div class="links">
-              <a href="https://shoptap.com/" target="_blank" rel="noopener noreferrer">Visit Shoptap &#8599;</a>
-              <a href="https://sujayvennam.substack.com/p/fewer-better-things" target="_blank" rel="noopener noreferrer">Read: Fewer, better things &#8599;</a>
-            </div>
-            <!-- TODO: Add a short product explanation and an optional screenshot.
-            <img class="project-image" src="assets/shoptap.jpg" alt="Shoptap interface">
-            -->
-          </article>
-          <article class="project">
-            <div class="project-visual soundtap"><h3>Soundtap.</h3><span class="date">2011–2012</span></div>
-            <p class="project-role">Founder &amp; developer</p>
-            <p class="project-tagline">A human-powered radio app.</p>
-            <p>An independent, not-for-profit music community that grew to more than 10,000 registered members.</p>
-            <div class="links">
-              <a href="https://vimeo.com/42760888" target="_blank" rel="noopener noreferrer">Watch on Vimeo &#8599;</a>
-              <!-- TODO: Add press article links here. -->
-            </div>
-            <iframe class="video-frame" src="https://player.vimeo.com/video/42760888?dnt=1" title="Soundtap project video" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
-          </article>
-        </div>
-      </section>
       <section id="experience" aria-labelledby="experience-heading">
-        <div class="section-heading"><span class="section-index">02 /</span><h2 id="experience-heading">Experience</h2></div>
+        <div class="section-heading"><span class="section-index">01 /</span><h2 id="experience-heading">Experience</h2></div>
         <div class="timeline">
-          <article class="entry"><div class="date">2025–2026</div><div><h3>Shoptap</h3><span class="role">Founder</span></div><div class="details"><p>Founded and developed Shoptap, a platform for thoughtful consumers.</p><p class="technologies"><span class="tech-label">Technologies</span> Django, PostgreSQL, Docker, JavaScript/TypeScript, Nginx, Celery, PostHog, Postmark</p><!-- TODO: Add product capabilities and measurable outcomes. --></div></article>
-          <article class="entry"><div class="date">2015–2025</div><div><h3>Stanford University</h3><span class="role">Software Engineer<br>Department of Pathology, School of Medicine</span></div><div class="details"><p>Developed bioinformatics pipelines that turned raw genomic sequencing data into actionable interfaces and reports for clinicians and researchers.</p><p>Produced sophisticated charts and statistical reports used directly in scientific publications. Co-authored more than 15 publications over ten years, including in <em>Cell</em> and <em>Nature Communications</em>.</p><p><a class="research-link" href="https://scholar.google.com/citations?user=8A1lbiIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Publications on Google Scholar &#8599;</a></p><p class="technologies"><span class="tech-label">Technologies</span> Python, Unix/Linux, R/RStudio, cluster computing, GATK</p></div></article>
+          <article class="entry">
+            <div class="date">2025–2026</div>
+            <div><h3>Shoptap</h3><span class="role">Founder</span></div>
+            <div class="details">
+              <p>Founded and developed Shoptap, a platform for thoughtful consumers.</p>
+              <div class="links">
+                <a href="https://shoptap.com/" target="_blank" rel="noopener noreferrer">Visit Shoptap &#8599;</a>
+                <a href="https://sujayvennam.substack.com/p/fewer-better-things" target="_blank" rel="noopener noreferrer">Read the blogpost: Fewer, better things &#8599;</a>
+              </div>
+              <p class="technologies"><span class="tech-label">Technologies</span> Django, PostgreSQL, Docker, JavaScript/TypeScript, Tailwind CSS, Nginx, Celery, Postmark, PostHog</p>
+              <!-- TODO: Add product capabilities, measurable outcomes and an optional screenshot.
+              <img class="project-image" src="assets/shoptap.jpg" alt="Shoptap interface">
+              -->
+            </div>
+          </article>
+          <article class="entry"><div class="date">2015–2025</div><div><h3>Stanford University</h3><span class="role">Software Engineer<br>Department of Pathology, School of Medicine<br>Stanford, CA and remote</span></div><div class="details"><p>Developed bioinformatics pipelines transforming raw genomic sequencing data into actionable interfaces and reports for clinicians and researchers.</p><p>Produced sophisticated charts and statistical reports used directly in scientific publications. Co-authored more than 15 publications over ten years, including in <em>Cell</em> and <em>Nature Communications</em>.</p><p><a class="research-link" href="https://scholar.google.com/citations?user=8A1lbiIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Publications on Google Scholar &#8599;</a></p><p class="technologies"><span class="tech-label">Technologies</span> Python, Unix/Linux, R/RStudio, cluster computing, GATK</p></div></article>
           <article class="entry"><div class="date">2013–2014</div><div><h3>Keychain Logistics</h3><span class="role">Lead Developer · San Francisco, CA</span></div><div class="details"><p>Architected the database and API; developed web dashboards and user interfaces.</p><p class="technologies"><span class="tech-label">Technologies</span> Node.js, Python, CartoDB, D3.js</p></div></article>
           <article class="entry"><div class="date">2012</div><div><h3>Relevvant Inc</h3><span class="role">Full Stack Engineer · San Francisco, CA</span></div><div class="details"><p>Built backend web and data APIs alongside client-facing web interfaces.</p><p class="technologies"><span class="tech-label">Technologies</span> PHP, Python, Highcharts</p></div></article>
-          <article class="entry"><div class="date">2011–2012</div><div><h3>Soundtap.com</h3><span class="role">Founder &amp; Developer · Palo Alto, CA</span></div><div class="details"><p>Created a human-powered radio app and not-for-profit music community of more than 10,000 registered members.</p><p class="technologies"><span class="tech-label">Technologies</span> Django, PostgreSQL, jQuery, Cloudflare</p></div></article>
+          <article class="entry">
+            <div class="date">2011–2012</div>
+            <div><h3>Soundtap.com</h3><span class="role">Founder &amp; Developer · Palo Alto, CA</span></div>
+            <div class="details">
+              <p>Created a human-powered radio app and not-for-profit music community of more than 10,000 registered members.</p>
+              <div class="links">
+                <a href="https://vimeo.com/42760888" target="_blank" rel="noopener noreferrer">Watch on Vimeo &#8599;</a>
+                <!-- TODO: Add press article links here. -->
+              </div>
+              <iframe class="video-frame" src="https://player.vimeo.com/video/42760888?dnt=1" title="Soundtap project video" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+              <p class="technologies"><span class="tech-label">Technologies</span> Django, PostgreSQL, jQuery, Cloudflare</p>
+            </div>
+          </article>
           <article class="entry"><div class="date">From 2011</div><div><h3>Independent consulting</h3><span class="role">Software &amp; Data Consultant</span></div><div class="details">Web consulting, data analytics, data visualisation and process automation.<!-- TODO: Confirm end date; original CV was current in January 2015. --></div></article>
           <article class="entry"><div class="date">2010</div><div><h3>iSport.com</h3><span class="role">Project Manager · Newark, CA</span></div><div class="details">Defined project goals and assembled and oriented a team of ten new hires.</div></article>
           <article class="entry"><div class="date">2008–2010</div><div><h3>SwimOutlet.com</h3><span class="role">Senior Marketing Manager · Newark, CA</span></div><div class="details"><p>Expanded and improved the performance of online advertising spend of over $100,000 per month. Developed a sales forecasting model using Google Analytics.</p><p class="technologies"><span class="tech-label">Tools & disciplines</span> SEO, SEM, Google Analytics</p></div></article>
         </div>
       </section>
       <section id="about" aria-labelledby="about-heading">
-        <div class="section-heading"><span class="section-index">03 /</span><h2 id="about-heading">A little more about me</h2></div>
+        <div class="section-heading"><span class="section-index">02 /</span><h2 id="about-heading">A little more about me</h2></div>
         <div class="about-grid">
           <div>
             <h3>Education</h3>
-            <p><strong>University of Pennsylvania</strong><br>B.S. in Economics, Information Management<br><span class="role">2002–2007 · Philadelphia, PA</span></p>
+            <p><strong>University of Pennsylvania (Wharton)</strong><br>B.S. in Economics, Information Management<br><span class="role">2002–2007 · Philadelphia, PA</span></p>
             <p>Parliamentary Debate Team</p>
             <p style="margin-top:22px"><strong>Randolph School</strong><br>High school diploma<br><span class="role">1999–2002 · Huntsville, AL</span></p>
             <p>Varsity tennis captain (four years)</p>
           </div>
           <div>
             <h3>Outside work</h3>
-            <p class="interests">Tennis, chess, DIY, the outdoors and time with family.</p>
+            <p class="interests">Tennis, music, chess, DIY, the outdoors and time with family.</p>
             <p style="margin-top:20px;color:var(--muted)">Curious about science, music, education, information discovery and the design of everyday things.</p>
           </div>
         </div>
       </section>
       <section id="contact" class="contact" aria-labelledby="contact-heading">
-        <div class="section-heading"><span class="section-index">04 /</span><h2 id="contact-heading">Say hello</h2></div>
-        <p style="color:var(--muted);margin-bottom:20px">Based in France. Interested in technically grounded product work and useful things worth building.</p>
+        <div class="section-heading"><span class="section-index">03 /</span><h2 id="contact-heading">Say hello</h2></div>
         <a class="contact-link" href="mailto:sujay.vennam@gmail.com">sujay.vennam@gmail.com <span aria-hidden="true">&#8599;</span></a>
         <!-- Optional: <div class="links"><a href="YOUR_GITHUB_URL">GitHub</a><a href="YOUR_LINKEDIN_URL">LinkedIn</a><a href="cv.pdf">CV (PDF)</a></div> -->
       </section>
